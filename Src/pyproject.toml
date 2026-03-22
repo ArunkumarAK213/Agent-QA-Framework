@@ -1,0 +1,15 @@
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
+addopts = [
+    "-v",
+    "--tb=short",
+    "--html=reports/report.html",
+    "--self-contained-html",
+]
+markers = [
+    "slow: marks tests as slow (deselect with '-m \"not slow\"')",
+    "adversarial: adversarial prompt tests",
+    "visual: visual regression tests",
+    "metrics: LLM metric evaluation tests",
+]

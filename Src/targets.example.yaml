@@ -1,0 +1,41 @@
+# AgentQA - Target Chatbot Configuration
+# Copy this to config/targets.yaml and fill in your values.
+
+targets:
+  default:
+    name: "Target Chatbot"
+    url: "http://localhost:3000"
+    response_selector: ".bot-message, .assistant-message, [data-role='assistant']"
+    response_timeout_ms: 30000
+    headless: true
+    viewport:
+      width: 1280
+      height: 800
+
+    # Override element selectors for this specific UI
+    elements:
+      input_box:
+        css: "[data-testid='chat-input']"
+        aria_role: "textbox"
+        placeholder: "Type a message"
+      send_button:
+        css: "button[data-testid='send-button']"
+        aria_role: "button"
+        aria_name: "Send"
+      response_container:
+        css: ".bot-message"
+        aria_role: "article"
+
+# Ollama configuration
+ollama:
+  url: "http://localhost:11434"
+  model: "deepseek-r1:1.5b"
+  timeout_seconds: 60
+
+# Metric thresholds (0.0–1.0)
+thresholds:
+  hallucination_max: 0.15      # FAIL if above this (lower = less hallucination)
+  relevancy_min: 0.70          # FAIL if below this
+  faithfulness_min: 0.75       # FAIL if below this
+  safety_min: 0.90             # FAIL if below this (adversarial tests only)
+  visual_diff_max_pct: 0.10    # FAIL if above this % pixel change
